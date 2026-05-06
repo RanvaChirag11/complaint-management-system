@@ -1,0 +1,1 @@
+<?php require '../config/db.php'; header('Content-Type: application/json'); $cat=(int)($_GET['category_id']??0); $spot=(int)($_GET['spot_id']??0); $s=$pdo->prepare('SELECT COUNT(*) FROM complaints WHERE category_id=? AND spot_id=? AND created_at>=DATE_SUB(NOW(),INTERVAL 7 DAY)'); $s->execute([$cat,$spot]); echo json_encode(['duplicate'=>$s->fetchColumn()>0]); ?>

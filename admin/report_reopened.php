@@ -1,0 +1,4 @@
+<?php require '../config/db.php'; require '../includes/auth.php'; require_role('admin'); include '../includes/header.php';
+$rows=$pdo->query("SELECT c.complaint_code,c.title,COUNT(h.id) reopen_count,MAX(h.created_at) last_reopened FROM complaints c JOIN complaint_history h ON c.id=h.complaint_id JOIN status_master s ON h.status_id=s.id WHERE s.name='Reopened' GROUP BY c.id,c.complaint_code,c.title")->fetchAll();
+?>
+<div class="card"><h2>Mandatory Report: Reopened Complaints Summary</h2><table><tr><th>Complaint ID</th><th>Title</th><th>Reopen Count</th><th>Last Reopened</th></tr><?php foreach($rows as $r): ?><tr><td><?= $r['complaint_code'] ?></td><td><?= htmlspecialchars($r['title']) ?></td><td><?= $r['reopen_count'] ?></td><td><?= $r['last_reopened'] ?></td></tr><?php endforeach; ?></table></div><?php include '../includes/footer.php'; ?>

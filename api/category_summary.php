@@ -1,0 +1,1 @@
+<?php require '../config/db.php'; header('Content-Type: application/json'); echo json_encode($pdo->query('SELECT cc.name, COUNT(c.id) total FROM complaint_categories cc LEFT JOIN complaints c ON cc.id=c.category_id GROUP BY cc.id')->fetchAll()); ?>

@@ -1,0 +1,1 @@
+<?php require '../config/db.php'; header('Content-Type: application/json'); $code=$_GET['code']??''; $s=$pdo->prepare('SELECT c.complaint_code,c.title,sm.name status,c.created_at,c.resolution_due FROM complaints c JOIN status_master sm ON c.status_id=sm.id WHERE c.complaint_code=?'); $s->execute([$code]); echo json_encode($s->fetch() ?: ['error'=>'Complaint not found']); ?>

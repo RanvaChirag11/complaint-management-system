@@ -1,0 +1,1 @@
+<?php require '../config/db.php'; header('Content-Type: application/json'); $ward=(int)($_GET['ward_id']??0); $s=$pdo->prepare('SELECT id,name FROM areas WHERE ward_id=?'); $s->execute([$ward]); echo json_encode($s->fetchAll()); ?>
